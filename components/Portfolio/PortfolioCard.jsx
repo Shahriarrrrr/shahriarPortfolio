@@ -18,7 +18,7 @@ const projectsData = [
     projectDetail:
       "DMSRF is a one stop solution to connect Donors to Victims with support from Volunteers on disaster time's.",
     images: [
-      "https://media.licdn.com/dms/image/v2/D5622AQGJodW68Ol-dg/feedshare-shrink_2048_1536/B56ZjcFa.HHcAw-/0/1756039066207?e=1759363200&v=beta&t=b5Mmy3x-D8L8QuH9UsT4TvPorO23Lnf_7_07H9BErQw",
+      "../../public/images/DMSRF/s1.JPG",
       "https://media.licdn.com/dms/image/v2/D5622AQHPceUldjHbsQ/feedshare-shrink_2048_1536/B56ZjcFa.5HMAw-/0/1756039066762?e=1759363200&v=beta&t=oqp0w5iEc1Y-Y-q1naQu_Hwsk9FNTYESqrlrO3zbMec",
       "https://media.licdn.com/dms/image/v2/D5622AQHias9edwbk4w/feedshare-shrink_2048_1536/B56ZjcFa_THQAw-/0/1756039066914?e=1759363200&v=beta&t=eBG4hMtW9X8scfkOZNcUhZhHdr4il5iA0nESeWtefZU",
       "https://media.licdn.com/dms/image/v2/D5622AQGvYsWAJedMdw/feedshare-shrink_2048_1536/B56ZjcFa.6HQAw-/0/1756039066607?e=1759363200&v=beta&t=0Hp49uCNZCMBM3mbHeY9plq339XF51YSC4liUyXJBtg",
