@@ -57,7 +57,7 @@ const BoldHero = () => {
               <div className="relative group">
                 <div className="absolute -inset-1 bg-gradient-to-r from-green-500 to-cyan-500 rounded-full blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
                 <img
-                  src="https://scontent.fdac155-1.fna.fbcdn.net/v/t1.6435-9/83954692_1454757554681227_4090478469903810560_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=a5f93a&_nc_ohc=JbK81aFF7OMQ7kNvwERxZcI&_nc_oc=Adk_ECT9Qhr2BCRbWzt_qWAFDozy-IJdQ1uxrElux6caamvhFJJHb5ZjhCygCifnJCI&_nc_zt=23&_nc_ht=scontent.fdac155-1.fna&_nc_gid=EANwcUxaRJiHVlGeHH5s4g&oh=00_AfVCD4mv9B45QdH1wI16hL9acAvaqjEjTe8FF2DLZEFD3A&oe=68D64523"
+                  src="/public/images/shahriar.jpg"
                   alt="Shahriar - Backend Developer"
                   className="relative w-16 h-16 md:w-24 md:h-24 lg:w-32 lg:h-32 rounded-full object-cover border-4 border-white/30 shadow-2xl group-hover:scale-110 transition-transform duration-300"
                 />
