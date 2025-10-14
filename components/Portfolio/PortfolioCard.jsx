@@ -184,13 +184,7 @@ const FullScreenPortfolio = () => {
                   : "opacity-0 scale-110"
               }`}
             >
-              <Image
-                src="/images/shahriar.jpg" // must be in public/images/
-                alt="Shahriar - Backend Developer"
-                width={128} // base size, can adjust for responsive
-                height={128}
-                className="relative w-16 h-16 md:w-24 md:h-24 lg:w-32 lg:h-32 rounded-full object-cover border-4 border-white/30 shadow-2xl group-hover:scale-110 transition-transform duration-300"
-              />
+
 
               <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-black/30" />
             </div>
