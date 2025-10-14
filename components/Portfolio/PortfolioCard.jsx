@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react"
 import Image from "next/image";
 
 // Badge Component
@@ -8,7 +8,7 @@ const Badge = ({ title }) => (
   <span className="px-4 py-2 text-sm font-medium bg-white/10 text-white rounded-full border border-white/20 backdrop-blur-sm hover:bg-white/20 transition-all duration-300">
     {title}
   </span>
-);
+)
 
 // Sample Projects Data
 const projectsData = [
@@ -61,108 +61,104 @@ const projectsData = [
     category: "Mobile App",
     year: "2024",
   },
-];
+]
 
 const FullScreenPortfolio = () => {
-  const [currentProject, setCurrentProject] = useState(0);
-  const [currentImage, setCurrentImage] = useState(0);
-  const [isScrolling, setIsScrolling] = useState(false);
-  const containerRef = useRef(null);
-  const timeoutRef = useRef(null);
-  const currentProjectRef = useRef(0);
+  const [currentProject, setCurrentProject] = useState(0)
+  const [currentImage, setCurrentImage] = useState(0)
+  const [isScrolling, setIsScrolling] = useState(false)
+  const containerRef = useRef(null)
+  const timeoutRef = useRef(null)
+  const currentProjectRef = useRef(0)
 
   useEffect(() => {
-    currentProjectRef.current = currentProject;
-  }, [currentProject]);
+    currentProjectRef.current = currentProject
+  }, [currentProject])
 
   // Handle mouse wheel scrolling between projects
   useEffect(() => {
     const handleWheel = (e) => {
-      e.preventDefault();
+      e.preventDefault()
 
       if (timeoutRef.current) {
-        return; // Ignore scroll events while debouncing
+        return // Ignore scroll events while debouncing
       }
 
-      const currentProjectValue = currentProjectRef.current;
+      const currentProjectValue = currentProjectRef.current
 
       if (e.deltaY > 0 && currentProjectValue < projectsData.length - 1) {
-        setCurrentProject((prev) => prev + 1);
-        setCurrentImage(0);
-        setIsScrolling(true);
+        setCurrentProject((prev) => prev + 1)
+        setCurrentImage(0)
+        setIsScrolling(true)
       } else if (e.deltaY < 0 && currentProjectValue > 0) {
-        setCurrentProject((prev) => prev - 1);
-        setCurrentImage(0);
-        setIsScrolling(true);
+        setCurrentProject((prev) => prev - 1)
+        setCurrentImage(0)
+        setIsScrolling(true)
       } else {
-        return; // No project change needed
+        return // No project change needed
       }
 
       timeoutRef.current = setTimeout(() => {
-        setIsScrolling(false);
-        timeoutRef.current = null;
-      }, 800);
-    };
+        setIsScrolling(false)
+        timeoutRef.current = null
+      }, 800)
+    }
 
-    const container = containerRef.current;
+    const container = containerRef.current
     if (container) {
-      container.addEventListener("wheel", handleWheel, { passive: false });
+      container.addEventListener("wheel", handleWheel, { passive: false })
     }
 
     return () => {
       if (container) {
-        container.removeEventListener("wheel", handleWheel);
+        container.removeEventListener("wheel", handleWheel)
       }
       if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current);
-        timeoutRef.current = null;
+        clearTimeout(timeoutRef.current)
+        timeoutRef.current = null
       }
-    };
-  }, []); // Removed isScrolling dependency to prevent constant re-registration
+    }
+  }, []) // Removed isScrolling dependency to prevent constant re-registration
 
   // Keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (timeoutRef.current) return; // Use timeout ref instead of isScrolling state
+      if (timeoutRef.current) return // Use timeout ref instead of isScrolling state
 
-      const project = projectsData[currentProject];
+      const project = projectsData[currentProject]
       switch (e.key) {
         case "ArrowUp":
-          e.preventDefault();
+          e.preventDefault()
           if (currentProject > 0) {
-            setCurrentProject((prev) => prev - 1);
-            setCurrentImage(0);
+            setCurrentProject((prev) => prev - 1)
+            setCurrentImage(0)
           }
-          break;
+          break
         case "ArrowDown":
-          e.preventDefault();
+          e.preventDefault()
           if (currentProject < projectsData.length - 1) {
-            setCurrentProject((prev) => prev + 1);
-            setCurrentImage(0);
+            setCurrentProject((prev) => prev + 1)
+            setCurrentImage(0)
           }
-          break;
+          break
         case "ArrowLeft":
-          e.preventDefault();
-          if (currentImage > 0) setCurrentImage((prev) => prev - 1);
-          break;
+          e.preventDefault()
+          if (currentImage > 0) setCurrentImage((prev) => prev - 1)
+          break
         case "ArrowRight":
-          e.preventDefault();
-          if (currentImage < project.images.length - 1)
-            setCurrentImage((prev) => prev + 1);
-          break;
+          e.preventDefault()
+          if (currentImage < project.images.length - 1) setCurrentImage((prev) => prev + 1)
+          break
       }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [currentProject, currentImage]);
+    }
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [currentProject, currentImage])
 
-  const project = projectsData[currentProject];
+  const project = projectsData[currentProject]
 
   return (
-    <div
-      ref={containerRef}
-      className="w-screen h-screen fixed top-0 left-0 z-50 bg-black overflow-hidden"
-    >
+    <div ref={containerRef} className="w-screen h-screen fixed top-0 left-0 z-50 bg-black overflow-hidden">
       {/* Background Gradient */}
       <div
         className="absolute inset-0 transition-all duration-1000 ease-out"
@@ -179,13 +175,14 @@ const FullScreenPortfolio = () => {
             <div
               key={index}
               className={`absolute inset-0 transition-all duration-700 ease-out ${
-                index === currentImage
-                  ? "opacity-100 scale-100"
-                  : "opacity-0 scale-110"
+                index === currentImage ? "opacity-100 scale-100" : "opacity-0 scale-110"
               }`}
             >
-
-
+              <img
+                src={image || "/placeholder.svg"}
+                alt={`${project.projectName} ${index + 1}`}
+                className="w-full h-full object-contain"
+              />
               <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-black/30" />
             </div>
           ))}
@@ -197,9 +194,7 @@ const FullScreenPortfolio = () => {
                 key={index}
                 onClick={() => setCurrentImage(index)}
                 className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                  index === currentImage
-                    ? "bg-white scale-125 shadow-lg"
-                    : "bg-white/50 hover:bg-white/80"
+                  index === currentImage ? "bg-white scale-125 shadow-lg" : "bg-white/50 hover:bg-white/80"
                 }`}
               />
             ))}
@@ -207,46 +202,21 @@ const FullScreenPortfolio = () => {
 
           {/* Arrows */}
           <button
-            onClick={() =>
-              currentImage > 0 && setCurrentImage((prev) => prev - 1)
-            }
+            onClick={() => currentImage > 0 && setCurrentImage((prev) => prev - 1)}
             className="absolute left-6 top-1/2 transform -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white hover:bg-white/20 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
             disabled={currentImage === 0}
           >
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M15 19l-7-7 7-7"
-              />
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
           </button>
           <button
-            onClick={() =>
-              currentImage < project.images.length - 1 &&
-              setCurrentImage((prev) => prev + 1)
-            }
+            onClick={() => currentImage < project.images.length - 1 && setCurrentImage((prev) => prev + 1)}
             className="absolute right-6 top-1/2 transform -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white hover:bg-white/20 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
             disabled={currentImage === project.images.length - 1}
           >
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M9 5l7 7-7 7"
-              />
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
           </button>
         </div>
@@ -255,9 +225,7 @@ const FullScreenPortfolio = () => {
         <div className="w-2/5 h-full flex flex-col justify-center p-12 relative">
           <div className="space-y-8 transform transition-all duration-700 ease-out">
             <div className="flex items-center space-x-4 text-emerald-400 text-sm font-medium">
-              <span className="px-3 py-1 bg-emerald-400/20 rounded-full">
-                {project.category}
-              </span>
+              <span className="px-3 py-1 bg-emerald-400/20 rounded-full">{project.category}</span>
               <span>•</span>
               <span>{project.year}</span>
             </div>
@@ -266,14 +234,10 @@ const FullScreenPortfolio = () => {
               {project.projectName}
             </h1>
 
-            <p className="text-xl text-gray-300 leading-relaxed max-w-lg">
-              {project.projectDetail}
-            </p>
+            <p className="text-xl text-gray-300 leading-relaxed max-w-lg">{project.projectDetail}</p>
 
             <div className="space-y-4">
-              <h3 className="text-lg font-semibold text-white">
-                Technologies Used
-              </h3>
+              <h3 className="text-lg font-semibold text-white">Technologies Used</h3>
               <div className="flex flex-wrap gap-3">
                 {project.technologiesUsed.map((tech, idx) => (
                   <Badge key={idx} title={tech.tech} />
@@ -309,8 +273,8 @@ const FullScreenPortfolio = () => {
           <button
             key={index}
             onClick={() => {
-              setCurrentProject(index);
-              setCurrentImage(0);
+              setCurrentProject(index)
+              setCurrentImage(0)
             }}
             className={`block w-1 h-12 rounded-full transition-all duration-300 ${
               index === currentProject
@@ -332,18 +296,8 @@ const FullScreenPortfolio = () => {
 
         {/* Cascading Chevrons */}
         <div className="flex flex-col items-center space-y-1">
-          <svg
-            className="w-4 h-4 text-white/40 animate-bounce"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M19 9l-7 7-7-7"
-            />
+          <svg className="w-4 h-4 text-white/40 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
           </svg>
           <svg
             className="w-4 h-4 text-white/30 animate-bounce"
@@ -352,12 +306,7 @@ const FullScreenPortfolio = () => {
             stroke="currentColor"
             viewBox="0 0 24 24"
           >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M19 9l-7 7-7-7"
-            />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
           </svg>
           <svg
             className="w-4 h-4 text-white/20 animate-bounce"
@@ -366,12 +315,7 @@ const FullScreenPortfolio = () => {
             stroke="currentColor"
             viewBox="0 0 24 24"
           >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M19 9l-7 7-7-7"
-            />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
           </svg>
         </div>
 
@@ -393,7 +337,7 @@ const FullScreenPortfolio = () => {
         </div>
       )}
     </div>
-  );
-};
+  )
+}
 
-export default FullScreenPortfolio;
+export default FullScreenPortfolio
