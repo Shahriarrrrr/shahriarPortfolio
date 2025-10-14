@@ -1,11 +1,11 @@
-"use client"
-
-import Link from "next/link"
-import { useState, useEffect } from "react"
+"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { useState, useEffect } from "react";
 
 const BoldHero = () => {
-  const [currentWordIndex, setCurrentWordIndex] = useState(0)
-  const [isAnimating, setIsAnimating] = useState(false)
+  const [currentWordIndex, setCurrentWordIndex] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(false);
 
   const rotatingWords = [
     "Backend Developer",
@@ -14,19 +14,19 @@ const BoldHero = () => {
     "Full Stack Developer",
     "Software Engineer",
     "Python Developer",
-  ]
+  ];
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setIsAnimating(true)
+      setIsAnimating(true);
       setTimeout(() => {
-        setCurrentWordIndex((prev) => (prev + 1) % rotatingWords.length)
-        setIsAnimating(false)
-      }, 300)
-    }, 3000)
+        setCurrentWordIndex((prev) => (prev + 1) % rotatingWords.length);
+        setIsAnimating(false);
+      }, 300);
+    }, 3000);
 
-    return () => clearInterval(interval)
-  }, [])
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <section
@@ -56,10 +56,12 @@ const BoldHero = () => {
               </h1>
               <div className="relative group">
                 <div className="absolute -inset-1 bg-gradient-to-r from-green-500 to-cyan-500 rounded-full blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
-                <img
+                <Image
                   src="/images/shahriar.jpg"
                   alt="Shahriar - Backend Developer"
-                  className="relative w-16 h-16 md:w-24 md:h-24 lg:w-32 lg:h-32 rounded-full object-cover border-4 border-white/30 shadow-2xl group-hover:scale-110 transition-transform duration-300"
+                  width={128}
+                  height={128}
+                  className="relative rounded-full object-cover border-4 border-white/30 shadow-2xl group-hover:scale-110 transition-transform duration-300"
                 />
               </div>
             </div>
@@ -71,7 +73,9 @@ const BoldHero = () => {
               <span className="relative inline-block">
                 <span
                   className={`text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-400 transition-all duration-300 ${
-                    isAnimating ? "opacity-0 transform translate-y-2" : "opacity-100 transform translate-y-0"
+                    isAnimating
+                      ? "opacity-0 transform translate-y-2"
+                      : "opacity-100 transform translate-y-0"
                   }`}
                 >
                   {rotatingWords[currentWordIndex]}
@@ -84,17 +88,25 @@ const BoldHero = () => {
 
         <div className="max-w-4xl space-y-6 animate-fade-in-delay-3">
           <div className="flex flex-wrap gap-3 justify-center">
-            {["Python", "Django", "DjangoREST", "FastApi", "Mysql", "PostgreSQL", "Redis", "Celery", "Docker"].map(
-              (skill, index) => (
-                <span
-                  key={skill}
-                  className="px-4 py-2 bg-white/15 backdrop-blur-sm border border-white/25 rounded-full text-gray-100 text-sm font-medium hover:bg-white/25 hover:scale-105 transition-all duration-300 cursor-default"
-                  style={{ animationDelay: `${index * 100}ms` }}
-                >
-                  {skill}
-                </span>
-              ),
-            )}
+            {[
+              "Python",
+              "Django",
+              "DjangoREST",
+              "FastApi",
+              "Mysql",
+              "PostgreSQL",
+              "Redis",
+              "Celery",
+              "Docker",
+            ].map((skill, index) => (
+              <span
+                key={skill}
+                className="px-4 py-2 bg-white/15 backdrop-blur-sm border border-white/25 rounded-full text-gray-100 text-sm font-medium hover:bg-white/25 hover:scale-105 transition-all duration-300 cursor-default"
+                style={{ animationDelay: `${index * 100}ms` }}
+              >
+                {skill}
+              </span>
+            ))}
           </div>
           <div className="flex flex-wrap gap-4 justify-center mt-8">
             <Link
@@ -126,27 +138,57 @@ const BoldHero = () => {
 
       <style jsx>{`
         @keyframes fade-in {
-          from { opacity: 0; transform: translateY(20px); }
-          to { opacity: 1; transform: translateY(0); }
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
         }
         @keyframes spin-slow {
-          from { transform: translate(-50%, -50%) rotate(0deg); }
-          to { transform: translate(-50%, -50%) rotate(360deg); }
+          from {
+            transform: translate(-50%, -50%) rotate(0deg);
+          }
+          to {
+            transform: translate(-50%, -50%) rotate(360deg);
+          }
         }
         @keyframes tilt {
-          0%, 50%, 100% { transform: rotate(0deg); }
-          25% { transform: rotate(1deg); }
-          75% { transform: rotate(-1deg); }
+          0%,
+          50%,
+          100% {
+            transform: rotate(0deg);
+          }
+          25% {
+            transform: rotate(1deg);
+          }
+          75% {
+            transform: rotate(-1deg);
+          }
         }
-        .animate-fade-in { animation: fade-in 0.8s ease-out; }
-        .animate-fade-in-delay-1 { animation: fade-in 0.8s ease-out 0.2s both; }
-        .animate-fade-in-delay-2 { animation: fade-in 0.8s ease-out 0.4s both; }
-        .animate-fade-in-delay-3 { animation: fade-in 0.8s ease-out 0.6s both; }
-        .animate-spin-slow { animation: spin-slow 20s linear infinite; }
-        .animate-tilt { animation: tilt 10s infinite linear; }
+        .animate-fade-in {
+          animation: fade-in 0.8s ease-out;
+        }
+        .animate-fade-in-delay-1 {
+          animation: fade-in 0.8s ease-out 0.2s both;
+        }
+        .animate-fade-in-delay-2 {
+          animation: fade-in 0.8s ease-out 0.4s both;
+        }
+        .animate-fade-in-delay-3 {
+          animation: fade-in 0.8s ease-out 0.6s both;
+        }
+        .animate-spin-slow {
+          animation: spin-slow 20s linear infinite;
+        }
+        .animate-tilt {
+          animation: tilt 10s infinite linear;
+        }
       `}</style>
     </section>
-  )
-}
+  );
+};
 
-export default BoldHero
+export default BoldHero;
